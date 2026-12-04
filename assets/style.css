@@ -1,0 +1,449 @@
+:root {
+  --ink: #221c16;
+  --ink-soft: #5c5348;
+  --cinnabar: #9c2b2b;
+  --cinnabar-deep: #7a241c;
+  --paper: #fbf7ef;
+  --desk: #e6dfd2;
+  --rule: #e4d6c4;
+  --rule-strong: #221c16;
+  --rule-soft: #c4b49a;
+  --wash: #f4eadb;
+  --measure: 42rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  hanging-punctuation: allow-end;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", PMingLiU, SimSun, serif;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #f0d2c8;
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.35rem 0.7rem;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.sheet {
+  max-width: calc(var(--measure) + 4rem);
+  margin: 1.25rem auto 2.5rem;
+  background: var(--paper);
+  padding: 1.7rem 2rem 2.6rem;
+}
+
+.site-header {
+  margin-bottom: 1.7rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--rule-strong);
+  box-shadow: 0 1px 0 var(--rule-soft);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: var(--cinnabar);
+  color: var(--paper);
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.95rem;
+  margin-top: 0.75rem;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.1rem 0;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--cinnabar);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--cinnabar);
+}
+
+.crumb {
+  margin: 0 0 0.8rem;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.crumb a {
+  color: var(--cinnabar-deep);
+}
+
+.prose h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.prose h2 {
+  margin: 1.9rem 0 0.7rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--cinnabar);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.prose h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.08rem;
+}
+
+.prose p {
+  margin: 0.7rem 0;
+}
+
+.prose a {
+  color: var(--cinnabar-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose a:hover,
+.site-nav a:hover,
+.crumb a:hover,
+.site-footer a:hover {
+  color: var(--cinnabar);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.3rem;
+}
+
+.prose li {
+  margin: 0.28rem 0;
+}
+
+.prose li > strong {
+  font-weight: 700;
+  color: #1a140f;
+}
+
+.prose blockquote {
+  margin: 0.4rem 0 1.1rem;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 3px solid var(--rule-soft);
+  color: #3f382f;
+}
+
+.prose blockquote p {
+  margin: 0.35rem 0;
+}
+
+.epigraph {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.overview {
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.home .prose h1 + blockquote + p {
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.home .prose ul {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+}
+
+.home .prose ul li {
+  margin: 0;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home .prose h2:last-of-type {
+  margin-top: 1.8rem;
+  margin-bottom: 0;
+  padding: 0.8rem 0.95rem 0.3rem;
+  background: var(--wash);
+}
+
+.home .prose h2:last-of-type + p {
+  margin-top: 0;
+  padding: 0.15rem 0.95rem 0.95rem;
+  background: var(--wash);
+  border-left: 3px solid var(--cinnabar);
+}
+
+.catalog {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+}
+
+.catalog li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.catalog .when,
+.catalog strong {
+  font-weight: 700;
+}
+
+.catalog .when {
+  flex: 0 0 6.6rem;
+  color: var(--cinnabar);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.catalog .hint {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.interpretation {
+  margin-top: 1.8rem;
+  padding: 0.85rem 1rem 0.95rem;
+  background: var(--wash);
+  border-left: 3px solid var(--cinnabar);
+}
+
+.interpretation h2 {
+  margin: 0 0 0.35rem;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.interpretation p {
+  margin: 0;
+}
+
+.more,
+.footer-links {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.more {
+  margin-top: 1.4rem;
+  color: var(--ink-soft);
+}
+
+.more a,
+.site-footer a {
+  color: var(--cinnabar-deep);
+}
+
+.site-footer {
+  margin-top: 2.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule-strong);
+  box-shadow: 0 -1px 0 var(--rule-soft);
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.prose th,
+.prose td {
+  padding: 0.45rem 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose pre {
+  margin: 0.8rem 0 1rem;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  background: #f3ece1;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.prose code {
+  font-family: "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Source Han Mono SC", ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+.prose :focus-visible,
+.site-nav a:focus-visible,
+.brand:focus-visible,
+.skip:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 2px;
+}
+
+/* 随记的版式：开篇一句，随后是加粗的要点，倒数第二节是短评。 */
+.note h1 + ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.note h1 + ul li {
+  margin: 0;
+}
+
+.note h2:first-of-type + p {
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.note h2 + ul {
+  list-style: none;
+  margin: 0.15rem 0 0.4rem;
+  padding-left: 0;
+}
+
+.note h2 + ul > li {
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.75;
+}
+
+.note h2:nth-last-of-type(2) {
+  margin-top: 2rem;
+  margin-bottom: 0;
+  padding: 0.8rem 0.95rem 0.25rem;
+  background: var(--wash);
+  border-left: 3px solid var(--cinnabar);
+}
+
+.note h2:nth-last-of-type(2) + p {
+  margin-top: 0;
+  padding: 0.15rem 0.95rem 0.9rem;
+  background: var(--wash);
+  border-left: 3px solid var(--cinnabar);
+}
+
+.note h2:last-of-type {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  color: #3f382f;
+  border-left-color: var(--rule-soft);
+}
+
+.note h2:last-of-type + ul > li {
+  border-bottom: none;
+  padding-left: 0;
+}
+
+.index-page .prose h1 + p {
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #3a332c;
+}
+
+.index-page .prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.index-page .prose ul li {
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1.0625rem; }
+
+  .sheet {
+    margin: 0;
+    padding: 1.15rem 1.1rem 2.4rem;
+  }
+
+  .prose h1 { font-size: 1.45rem; }
+
+  .catalog .when { flex-basis: 100%; }
+}
+
+@media print {
+  body { background: #fff; }
+
+  .sheet {
+    margin: 0;
+    max-width: none;
+    box-shadow: none;
+  }
+
+  .skip,
+  .site-nav,
+  .site-footer .footer-links { display: none; }
+
+  a { text-decoration: none; color: #000; }
+}
