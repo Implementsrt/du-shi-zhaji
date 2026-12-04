@@ -1,0 +1,57 @@
+# 读史札记的站点配置。页面由仓库里的随记与索引直接生成。
+title: 读史札记
+description: 以史为镜，可以知兴替。随手记下的读史笔记，用索引把它们串起来。
+url: "https://implementsrt.github.io"
+baseurl: "/du-shi-zhaji"
+lang: zh-Hans
+timezone: Asia/Shanghai
+
+# 不用现成主题，版式放在本仓库的布局里。
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+
+optional_front_matter:
+  enabled: true
+  remove_originals: true
+
+relative_links:
+  enabled: true
+  collections: false
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: false
+
+include:
+  - README.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: "README.md"
+    values:
+      layout: default
+      permalink: /写法/
+      title: 怎样记
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules

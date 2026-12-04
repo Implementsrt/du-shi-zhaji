@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% if page.url == "/" %}读史札记{% elsif page.title %}{{ page.title | escape }} · 读史札记{% else %}读史札记{% endif %}</title>
+  <meta name="description" content="{% if page.title and page.url != "/" %}{{ page.title | escape }}。{% endif %}读史札记。以史为镜，可以知兴替。">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+{% assign here = page.path | append: "|" | append: page.url | append: "|" | append: page.dir %}
+{% if page.url == "/" %}
+  {% assign kind = "home" %}
+{% elsif here contains "随记/" or here contains "示例/" or here contains "模板/" %}
+  {% assign kind = "note" %}
+{% elsif here contains "索引/" %}
+  {% assign kind = "index-page" %}
+{% else %}
+  {% assign kind = "doc" %}
+{% endif %}
+<body class="{{ kind }}">
+  {% capture url_person %}{% link 索引/人物.md %}{% endcapture %}
+  {% capture url_topic %}{% link 索引/主题.md %}{% endcapture %}
+  {% capture url_books %}{% link 索引/书目.md %}{% endcapture %}
+  {% capture url_rise %}{% link 索引/兴替.md %}{% endcapture %}
+  {% capture url_howto %}{% link README.md %}{% endcapture %}
+  <a class="skip" href="#正文">跳到正文</a>
+  <div class="sheet">
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="seal" aria-hidden="true">史</span>
+        <span class="brand-name">读史札记</span>
+      </a>
+      <nav class="site-nav" aria-label="导航">
+        <a href="{{ '/' | relative_url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>首页</a>
+        <a href="{{ '/' | relative_url }}#随记">随记</a>
+        <a href="{{ url_person | strip | relative_url }}" {% if page.path == "索引/人物.md" %}aria-current="page"{% endif %}>人物</a>
+        <a href="{{ url_topic | strip | relative_url }}" {% if page.path == "索引/主题.md" %}aria-current="page"{% endif %}>主题</a>
+        <a href="{{ url_books | strip | relative_url }}" {% if page.path == "索引/书目.md" %}aria-current="page"{% endif %}>书目</a>
+        <a href="{{ url_rise | strip | relative_url }}" {% if page.path == "索引/兴替.md" %}aria-current="page"{% endif %}>兴替</a>
+      </nav>
+    </header>
+
+    <main id="正文">
+      {% if kind == "note" %}
+        <p class="crumb"><a href="{{ '/' | relative_url }}#随记">随记</a></p>
+      {% elsif kind == "index-page" %}
+        <p class="crumb"><a href="{{ '/' | relative_url }}#索引">索引</a></p>
+      {% elsif kind == "doc" %}
+        <p class="crumb"><a href="{{ '/' | relative_url }}">首页</a></p>
+      {% endif %}
+      <article class="prose">
+        {{ content }}
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>以史为镜，可以知兴替</p>
+      <p class="footer-links">
+        <a href="{{ '/' | relative_url }}#随记">随记</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ '/' | relative_url }}#索引">索引</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ url_howto | strip | relative_url }}">怎样记</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+*.tmp
+
+# 常见编辑器 / 笔记软件本地配置
+.idea/
+.vscode/
+*.code-workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# 临时与备份
+*.bak
+*.orig
+
+# 站点构建产物
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
